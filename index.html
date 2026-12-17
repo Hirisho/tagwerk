@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Content-Security-Policy: nur Dateien von der eigenen Seite, kein fremdes Skript, kein Inline-Skript -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E1320" media="(prefers-color-scheme: dark)" />
+    <!-- iPhone: als eigene App ohne Safari-Leisten starten -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Tagwerk" />
+    <meta name="description" content="Routinen und Aufgaben abhaken, Serien verfolgen, fokussiert arbeiten." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Tagwerk</title>
+  </head>
+  <body>
+    <main id="view" tabindex="-1"></main>
+
+    <button id="fab" class="fab" type="button" aria-label="Neue Aufgabe"></button>
+
+    <nav class="tabbar" aria-label="Bereiche">
+      <button class="tab" type="button" data-tab="heute"><span class="tab-icon" aria-hidden="true"></span>Heute</button>
+      <button class="tab" type="button" data-tab="fokus"><span class="tab-icon" aria-hidden="true"></span>Fokus</button>
+      <button class="tab" type="button" data-tab="statistik"><span class="tab-icon" aria-hidden="true"></span>Statistik</button>
+    </nav>
+
+    <div id="sheet-root"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <noscript>Tagwerk braucht JavaScript.</noscript>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
